@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+*.tgz
+.env
+# never commit credentials or exported data
+service-account*.json
+backups/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+package-lock.json
