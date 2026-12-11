@@ -23,7 +23,7 @@
         "test:emulator": "npm run build && npx -y firebase-tools emulators:exec --only auth,firestore,storage --config test/firebase.json --project demo-test \"node --test test/*.emulator.test.mjs\"",
         "prepare": "husky && npm run build",
         "preversion": "npm test",
-        "postversion": "git push --follow-tags --no-verify && npm publish"
+        "postversion": "git push --follow-tags --no-verify"
     },
     "engines": {
         "node": ">=22.23.0"
