@@ -1,5 +1,5 @@
 {
-    "name": "firebase-backup",
+    "name": "firebase-project-backup",
     "version": "1.0.0",
     "description": "Full Firebase project backups (Authentication users + Cloud Firestore) with retention, Cloud Storage upload and restore. CLI and library.",
     "type": "module",
@@ -12,7 +12,7 @@
         }
     },
     "bin": {
-        "firebase-backup": "dist/cli.js"
+        "firebase-project-backup": "dist/cli.js"
     },
     "files": [
         "dist"

@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 import { type Service, backupFirebase, listBackups, parseServices } from './backup.js';
 import { restoreFirebase } from './restore.js';
 
-const HELP = `Usage: firebase-backup <command> [options]
+const HELP = `Usage: firebase-project-backup <command> [options]
 
 Commands:
   backup                     Back up Authentication users and Firestore to <dir>/<project>-<timestamp>/
@@ -151,6 +151,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-    process.stderr.write(`firebase-backup: ${error instanceof Error ? error.message : String(error)}\n`);
+    process.stderr.write(`firebase-project-backup: ${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 1;
 });
