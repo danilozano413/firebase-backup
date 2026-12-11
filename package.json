@@ -21,7 +21,8 @@
         "build": "tsc -p tsconfig.json",
         "prepare": "npm run build",
         "test": "npm run build && node --test test/*.unit.test.mjs",
-        "test:emulator": "npm run build && npx -y firebase-tools emulators:exec --only auth,firestore,storage --config test/firebase.json --project demo-test \"node --test test/*.emulator.test.mjs\""
+        "test:emulator": "npm run build && npx -y firebase-tools emulators:exec --only auth,firestore,storage --config test/firebase.json --project demo-test \"node --test test/*.emulator.test.mjs\"",
+        "release": "np"
     },
     "engines": {
         "node": ">=20"
@@ -56,6 +57,7 @@
     "devDependencies": {
         "@types/node": "^22.0.0",
         "firebase-admin": "^13.0.0",
+        "np": "^12.1.1",
         "typescript": "^5.9.0"
     }
 }
