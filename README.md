@@ -1,4 +1,4 @@
-# firebase-backup
+# firebase-project-backup
 
 Back up a whole Firebase project — Authentication users and Cloud Firestore — into a dated folder, optionally upload it to Cloud Storage, and restore it later. Use it from the command line or as a library.
 
@@ -9,24 +9,24 @@ It is a thin orchestrator over [firebase-auth-backup](https://github.com/daniloz
 Requires Node.js 22.23+ and `firebase-admin` 12+ (peer dependency).
 
 ```bash
-npm install github:danilozano413/firebase-backup firebase-admin
+npm install firebase-project-backup firebase-admin
 ```
 
-> The `firebase-backup` name on the npm registry belongs to an unrelated package, so install this one from GitHub as shown above.
+> The package is published as `firebase-project-backup`: the `firebase-backup` name on the npm registry belongs to an unrelated package. Until the first release is on npm, install it with `npm install github:danilozano413/firebase-backup firebase-admin`.
 
 ## CLI
 
 ```bash
 # backups/my-project-20240517-093005Z/{auth.json,firestore.json,manifest.json}
-npx firebase-backup backup --project my-project --keep 7 --bucket my-project-backups
+npx firebase-project-backup backup --project my-project --keep 7 --bucket my-project-backups
 
-npx firebase-backup list
+npx firebase-project-backup list
 
-npx firebase-backup restore backups/my-project-20240517-093005Z --project my-project
+npx firebase-project-backup restore backups/my-project-20240517-093005Z --project my-project
 ```
 
 ```
-Usage: firebase-backup <command> [options]
+Usage: firebase-project-backup <command> [options]
 
 Commands:
   backup                     Back up Authentication users and Firestore to <dir>/<project>-<timestamp>/
@@ -56,7 +56,7 @@ restore options:
 ## Library
 
 ```ts
-import { backupFirebase, listBackups, restoreFirebase } from 'firebase-backup';
+import { backupFirebase, listBackups, restoreFirebase } from 'firebase-project-backup';
 
 const backup = await backupFirebase({ projectId: 'my-project', keep: 7, bucket: 'my-project-backups' });
 console.log(backup.folder, backup.manifest, backup.uploaded, backup.removed);
@@ -70,7 +70,7 @@ const restored = await restoreFirebase(latest, { projectId: 'my-project', only: 
 ```ts
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { getApp } from 'firebase-admin/app';
-import { backupFirebase } from 'firebase-backup';
+import { backupFirebase } from 'firebase-project-backup';
 
 export const nightlyBackup = onSchedule('every day 03:00', async () => {
     await backupFirebase({ app: getApp(), dir: '/tmp/backups', bucket: 'my-project-backups' });
@@ -123,7 +123,7 @@ These packages are designed to work together:
 | [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup)           | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
 | [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON                                              |
 | [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`)               |
-| [firebase-backup](https://github.com/danilozano413/firebase-backup)                     | Full project backup and restore (uses all of the above)                                     |
+| [firebase-project-backup](https://github.com/danilozano413/firebase-backup)             | Full project backup and restore (uses all of the above)                                     |
 
 ## Authentication
 
