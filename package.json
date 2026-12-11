@@ -19,10 +19,15 @@
     ],
     "scripts": {
         "build": "tsc -p tsconfig.json",
-        "prepare": "npm run build",
         "test": "npm run build && node --test test/*.unit.test.mjs",
         "test:emulator": "npm run build && npx -y firebase-tools emulators:exec --only auth,firestore,storage --config test/firebase.json --project demo-test \"node --test test/*.emulator.test.mjs\"",
-        "release": "np"
+        "lint": "eslint . && prettier --check .",
+        "lint-fix": "eslint . --fix && prettier --write .",
+        "prepare": "husky && npm run build",
+        "changelog": "auto-changelog -p && git add CHANGELOG.md",
+        "preversion": "npm run lint && npm test",
+        "version": "npm run changelog",
+        "postversion": "git push --follow-tags --no-verify"
     },
     "engines": {
         "node": ">=22.23.0"
@@ -55,10 +60,22 @@
         "firebase-admin": ">=12"
     },
     "devDependencies": {
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-angular": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "@eslint/js": "^10.0.1",
         "@types/node": "^22.0.0",
+        "auto-changelog": "^2.7.0",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.2.0",
+        "eslint-plugin-prettier": "^5.5.7",
         "firebase-admin": "^13.0.0",
-        "np": "^12.1.1",
-        "typescript": "^5.9.0"
+        "globals": "^17.15.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.7.0",
+        "prettier": "^3.10.2",
+        "typescript": "^5.9.0",
+        "typescript-eslint": "^8.75.0"
     },
     "overrides": {
         "@firebase/database-types": "1.0.22"

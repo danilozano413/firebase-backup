@@ -89,14 +89,19 @@ backups/
 
 ```json
 {
-  "format": "firebase-backup",
-  "version": 1,
-  "projectId": "my-project",
-  "createdAt": "2024-05-17T09:30:05.000Z",
-  "services": {
-    "auth": { "file": "auth.json", "users": 12, "passwords": true },
-    "firestore": { "file": "firestore.json", "documents": 340, "databaseId": "(default)", "collections": ["settings", "users"] }
-  }
+    "format": "firebase-backup",
+    "version": 1,
+    "projectId": "my-project",
+    "createdAt": "2024-05-17T09:30:05.000Z",
+    "services": {
+        "auth": { "file": "auth.json", "users": 12, "passwords": true },
+        "firestore": {
+            "file": "firestore.json",
+            "documents": 340,
+            "databaseId": "(default)",
+            "collections": ["settings", "users"]
+        }
+    }
 }
 ```
 
@@ -112,13 +117,13 @@ backups/
 
 These packages are designed to work together:
 
-| Package | What it does |
-| --- | --- |
-| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export) | Export Authentication users to JSON |
-| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup) | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
-| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON |
-| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`) |
-| [firebase-backup](https://github.com/danilozano413/firebase-backup) | Full project backup and restore (uses all of the above) |
+| Package                                                                                 | What it does                                                                                |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export)           | Export Authentication users to JSON                                                         |
+| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup)           | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
+| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON                                              |
+| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`)               |
+| [firebase-backup](https://github.com/danilozano413/firebase-backup)                     | Full project backup and restore (uses all of the above)                                     |
 
 ## Authentication
 

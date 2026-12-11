@@ -3,7 +3,14 @@ import { join } from 'node:path';
 import { type HashConfig, type RestoreResult as AuthRestoreResult, restoreAuthFromFile } from 'firebase-auth-backup';
 import { type AppOptions, resolveApp } from 'firebase-firestore-export';
 import { type ImportResult as FirestoreRestoreResult, importFirestoreFromFile } from 'firebase-firestore-import';
-import { BACKUP_FORMAT, BACKUP_VERSION, type BackupManifest, MANIFEST_FILE, type Service, parseServices } from './backup.js';
+import {
+    BACKUP_FORMAT,
+    BACKUP_VERSION,
+    type BackupManifest,
+    MANIFEST_FILE,
+    type Service,
+    parseServices
+} from './backup.js';
 
 export interface RestoreOptions extends AppOptions {
     /** Services to restore. Defaults to everything the backup contains. */

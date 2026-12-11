@@ -25,7 +25,11 @@ const wipe = async () => {
 let dir;
 
 before(async () => {
-    for (const variable of ['FIREBASE_AUTH_EMULATOR_HOST', 'FIRESTORE_EMULATOR_HOST', 'FIREBASE_STORAGE_EMULATOR_HOST']) {
+    for (const variable of [
+        'FIREBASE_AUTH_EMULATOR_HOST',
+        'FIRESTORE_EMULATOR_HOST',
+        'FIREBASE_STORAGE_EMULATOR_HOST'
+    ]) {
         assert.ok(process.env[variable], 'run with "npm run test:emulator"');
     }
     dir = await mkdtemp(join(tmpdir(), 'firebase-backup-'));
@@ -39,7 +43,12 @@ before(async () => {
 after(() => firestore.terminate());
 
 test('backup writes auth, firestore and manifest, and uploads them to the bucket', async () => {
-    const result = await backupFirebase({ app, dir, bucket: 'demo-test.appspot.com', date: new Date('2024-01-01T00:00:00Z') });
+    const result = await backupFirebase({
+        app,
+        dir,
+        bucket: 'demo-test.appspot.com',
+        date: new Date('2024-01-01T00:00:00Z')
+    });
     assert.equal(result.folder, join(dir, 'demo-test-20240101-000000Z'));
     assert.deepEqual((await readdir(result.folder)).sort(), ['auth.json', 'firestore.json', 'manifest.json']);
     assert.equal(result.manifest.services.auth.users, 1);
@@ -51,12 +60,21 @@ test('backup writes auth, firestore and manifest, and uploads them to the bucket
         'gs://demo-test.appspot.com/backups/demo-test-20240101-000000Z/firestore.json',
         'gs://demo-test.appspot.com/backups/demo-test-20240101-000000Z/manifest.json'
     ]);
-    const [remote] = await getStorage(app).bucket('demo-test.appspot.com').file('backups/demo-test-20240101-000000Z/manifest.json').download();
+    const [remote] = await getStorage(app)
+        .bucket('demo-test.appspot.com')
+        .file('backups/demo-test-20240101-000000Z/manifest.json')
+        .download();
     assert.deepEqual(JSON.parse(remote.toString()), result.manifest);
 });
 
 test('only and keep options', async () => {
-    const second = await backupFirebase({ app, dir, only: ['firestore'], collections: ['settings'], date: new Date('2024-01-02T00:00:00Z') });
+    const second = await backupFirebase({
+        app,
+        dir,
+        only: ['firestore'],
+        collections: ['settings'],
+        date: new Date('2024-01-02T00:00:00Z')
+    });
     assert.deepEqual((await readdir(second.folder)).sort(), ['firestore.json', 'manifest.json']);
     assert.equal(second.manifest.services.auth, undefined);
     assert.equal(second.manifest.services.firestore.documents, 1);
