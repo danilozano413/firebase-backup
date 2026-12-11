@@ -34,7 +34,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/danilozano413/firebase-backup.git"
+        "url": "git+https://github.com/danilozano413/firebase-project-backup.git"
     },
     "keywords": [
         "firebase",
@@ -47,9 +47,9 @@
     "author": "Daniel Lozano",
     "license": "Apache-2.0",
     "bugs": {
-        "url": "https://github.com/danilozano413/firebase-backup/issues"
+        "url": "https://github.com/danilozano413/firebase-project-backup/issues"
     },
-    "homepage": "https://github.com/danilozano413/firebase-backup#readme",
+    "homepage": "https://github.com/danilozano413/firebase-project-backup#readme",
     "dependencies": {
         "firebase-auth-backup": "github:danilozano413/firebase-auth-backup",
         "firebase-auth-export": "github:danilozano413/firebase-auth-export",
