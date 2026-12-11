@@ -1,7 +1,6 @@
 import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getStorage } from 'firebase-admin/storage';
-import { backupTimestamp } from 'firebase-auth-backup';
 import { exportAuthToFile } from 'firebase-auth-export';
 import { type AppOptions, exportFirestoreToFile, resolveApp } from 'firebase-firestore-export';
 
@@ -9,6 +8,15 @@ export const BACKUP_FORMAT = 'firebase-backup';
 export const BACKUP_VERSION = 1;
 export const SERVICES = ['auth', 'firestore'] as const;
 export type Service = (typeof SERVICES)[number];
+
+/** `2024-05-17T09:30:05.123Z` -> `20240517-093005Z`. Sortable and safe in file names. */
+export function backupTimestamp(date = new Date()): string {
+    return date
+        .toISOString()
+        .replace(/[-:]/g, '')
+        .replace('T', '-')
+        .replace(/\.\d+Z$/, 'Z');
+}
 
 export const MANIFEST_FILE = 'manifest.json';
 export const AUTH_FILE = 'auth.json';
