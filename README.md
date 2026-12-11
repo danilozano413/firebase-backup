@@ -12,7 +12,7 @@ Requires Node.js 22.23+ and `firebase-admin` 12+ (peer dependency).
 npm install firebase-project-backup firebase-admin
 ```
 
-> The package is published as `firebase-project-backup`: the `firebase-backup` name on the npm registry belongs to an unrelated package. Until the first release is on npm, install it with `npm install github:danilozano413/firebase-backup firebase-admin`.
+> The package is published as `firebase-project-backup`: the `firebase-backup` name on the npm registry belongs to an unrelated package. Until the first release is on npm, install it with `npm install github:danilozano413/firebase-project-backup firebase-admin`.
 
 ## CLI
 
@@ -123,7 +123,7 @@ These packages are designed to work together:
 | [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup)           | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
 | [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON                                              |
 | [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`)               |
-| [firebase-project-backup](https://github.com/danilozano413/firebase-backup)             | Full project backup and restore (uses all of the above)                                     |
+| [firebase-project-backup](https://github.com/danilozano413/firebase-project-backup)     | Full project backup and restore (uses all of the above)                                     |
 
 ## Authentication
 
