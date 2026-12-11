@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { type HashConfig, type RestoreResult as AuthRestoreResult, restoreAuthFromFile } from 'firebase-auth-backup';
+import { type HashConfig, type ImportResult as AuthRestoreResult, importAuthFromFile } from 'firebase-auth-import';
 import { type AppOptions, resolveApp } from 'firebase-firestore-export';
 import { type ImportResult as FirestoreRestoreResult, importFirestoreFromFile } from 'firebase-firestore-import';
 import {
@@ -21,7 +21,7 @@ export interface RestoreOptions extends AppOptions {
     collections?: string[];
     /** Merge Firestore documents with the existing ones instead of overwriting them. */
     merge?: boolean;
-    /** Password hash parameters of the source project (see firebase-auth-backup). */
+    /** Password hash parameters of the source project (see firebase-auth-import). */
     hash?: HashConfig;
     /** Path to a JSON file with the password hash parameters. */
     hashFile?: string;
@@ -61,7 +61,7 @@ export async function restoreFirebase(folder: string, options: RestoreOptions = 
     const result: RestoreResult = { manifest };
 
     if (services.includes('auth') && manifest.services.auth) {
-        result.auth = await restoreAuthFromFile(join(folder, manifest.services.auth.file), {
+        result.auth = await importAuthFromFile(join(folder, manifest.services.auth.file), {
             app,
             hash: options.hash,
             hashFile: options.hashFile,
